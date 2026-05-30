@@ -2,14 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Needed to enumerate installed apps that the user may want to clone. -->
+    <!-- Needed to enumerate installed apps the user may want to clone. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
-
-    <!-- Allows the profile owner instance to silently install copied APKs. -->
-    <uses-permission android:name="android.permission.INSTALL_PACKAGES"
-        tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- The engine keeps cloned apps/services alive via a foreground daemon. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".AppVaultApp"
@@ -18,6 +17,14 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.AppVault">
+
+        <!--
+            NOTE: The BlackBox engine library contributes its own components via
+            manifest merge: a pool of stub Activities/Services/ContentProviders
+            (ProxyManifest) and the engine "server" process. Those entries are
+            provided by the :Bcore library module, NOT here. Do not redeclare
+            them. See INTEGRATION.md.
+        -->
 
         <activity
             android:name=".MainActivity"
@@ -32,47 +39,6 @@
             android:name=".applist.AppListActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
-
-        <!-- Container-side entry point reached from the personal profile via a
-             cross-profile intent filter. Has no UI of its own. -->
-        <activity
-            android:name=".clone.CloneTrampolineActivity"
-            android:exported="true"
-            android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar">
-            <intent-filter>
-                <action android:name="com.example.appvault.action.CLONE" />
-                <action android:name="com.example.appvault.action.REMOVE_CONTAINER" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <!-- Device admin / profile owner receiver -->
-        <receiver
-            android:name=".admin.ContainerAdminReceiver"
-            android:description="@string/admin_description"
-            android:label="@string/admin_label"
-            android:permission="android.permission.BIND_DEVICE_ADMIN"
-            android:exported="true">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
-            </intent-filter>
-        </receiver>
-
-        <!-- Service bound across the profile boundary to stream APKs into the container -->
-        <service
-            android:name=".clone.CrossProfileCloneService"
-            android:exported="true"
-            android:permission="android.permission.BIND_DEVICE_ADMIN" />
-
-        <!-- Receives PackageInstaller status callbacks inside the container -->
-        <receiver
-            android:name=".clone.InstallResultReceiver"
-            android:exported="false" />
 
     </application>
 

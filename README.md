@@ -1,10 +1,30 @@
-# AppVault — secure container with an app cloner
+# AppVault — app cloner (two approaches)
 
-AppVault is a proof-of-concept Android app that creates an isolated **secure
-container** and lets you run **clones** of your installed apps inside it. The
-container is a standard Android **managed profile** — the very same OS mechanism
-that powers Samsung Knox / Secure Folder and open-source apps such as Shelter
-and Island.
+This repo explores two different ways to clone apps on Android. Pick the branch
+that matches your needs:
+
+| Branch | Approach | Clones per app | Modern Android | Play-friendly |
+|--------|----------|----------------|----------------|---------------|
+| `appvault-secure-container` | Managed profile (Knox-style) | 1 | yes | yes |
+| `virtualization-blackbox` | APK virtualization (BlackBox) | many | needs porting | no |
+
+**You are on the `virtualization-blackbox` branch.** It reworks AppVault to run
+many isolated clones of the same app via the BlackBox virtualization engine —
+no work profile, no root. The engine is vendored under `engine/blackbox-2.1.0/`.
+
+> Build/runtime status and how to finish the integration: see
+> [`INTEGRATION.md`](INTEGRATION.md). As-is this branch does **not** build — the
+> vendored engine targets a 2021 toolchain and must be wired in / ported first.
+
+---
+
+## Original managed-profile design (the other branch)
+
+AppVault's `appvault-secure-container` branch is a proof-of-concept that creates
+an isolated **secure container** and lets you run **clones** of your installed
+apps inside it. The container is a standard Android **managed profile** — the
+very same OS mechanism that powers Samsung Knox / Secure Folder and open-source
+apps such as Shelter and Island.
 
 No root, no APK virtualization hacks: everything is built on the official
 `DevicePolicyManager` APIs, so the approach is stable and Play-policy friendly.
