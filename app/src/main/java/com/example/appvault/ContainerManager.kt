@@ -35,6 +35,7 @@ class ContainerManager(context: Context) {
         dpm.isProfileOwnerApp(appContext.packageName)
 
     /** Can this device create a managed profile at all? */
+    @Suppress("DEPRECATION")
     fun isContainerSupported(): Boolean {
         val pm = appContext.packageManager
         val hasFeature =

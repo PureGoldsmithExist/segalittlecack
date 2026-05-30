@@ -71,8 +71,8 @@ class AppListActivity : AppCompatActivity() {
     private fun onAppSelected(app: AppInfo) {
         Toast.makeText(
             this,
-            getString(R.string.cloning_in_progress, app.label),
-            Toast.LENGTH_SHORT
+            getString(R.string.clone_requested, app.label),
+            Toast.LENGTH_LONG
         ).show()
         CloneLauncher.requestClone(this, app.packageName)
         finish()

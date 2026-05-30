@@ -5,6 +5,7 @@
     <string name="admin_description">Manages the isolated work-profile container used to run cloned apps.</string>
 
     <!-- Main screen -->
+    <string name="home_description">Run a second copy of an app in an isolated, secure container — no root required.</string>
     <string name="title_status">Container status</string>
     <string name="status_not_created">No secure container yet</string>
     <string name="status_ready">Secure container is ready</string>
@@ -12,10 +13,12 @@
     <string name="action_create_container">Create secure container</string>
     <string name="action_open_apps">Clone an app</string>
     <string name="action_remove_container">Remove container</string>
+    <string name="home_footer">Clones appear in your app drawer with a small briefcase badge. One clone per app is supported.</string>
 
     <!-- App list screen -->
     <string name="title_app_list">Pick an app to clone</string>
     <string name="cloning_in_progress">Cloning %1$s…</string>
+    <string name="clone_requested">Cloning %1$s. Look for it in your app drawer with a briefcase badge in a few seconds.</string>
     <string name="clone_success">%1$s cloned into the container</string>
     <string name="clone_failed">Failed to clone %1$s: %2$s</string>
     <string name="container_missing">Create the secure container first</string>
